@@ -41,10 +41,11 @@ from eth_account.signers.local import LocalAccount
 DEFAULT_BASE_URL = "https://route-verdict-production.up.railway.app"
 CHECK_PATH = "/v1/check"
 BASE_NETWORK = "eip155:8453"
-# Spend guard: RouteVerdict costs 50000 units ($0.05). Refuse to sign for
+# Spend guard: RouteVerdict costs 30000 units ($0.03, price refreshed
+# 2026-12-05 against the live fleet registry). Refuse to sign for
 # anything above the configured cap (default: exactly the known price),
 # so a hostile or misconfigured endpoint cannot drain more per call.
-DEFAULT_MAX_AMOUNT_UNITS = 50_000
+DEFAULT_MAX_AMOUNT_UNITS = 30_000
 
 TRANSFER_WITH_AUTHORIZATION_TYPES = {
     "TransferWithAuthorization": [
@@ -90,7 +91,7 @@ class PaymentRequiredError(Exception):
             "accepts": self.challenge.get("accepts"),
             "extensions": self.challenge.get("extensions"),
             "hint": (
-                "RouteVerdict costs $0.05 USDC per check on Base (x402). "
+                "RouteVerdict costs $0.03 USDC per check on Base (x402). "
                 "Configure AGENT_PRIVATE_KEY or AGENT_KEY_FILE with an EVM "
                 "wallet holding USDC on Base and the call will be paid "
                 "automatically, or settle this challenge with any x402 v2 "

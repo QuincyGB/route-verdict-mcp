@@ -78,7 +78,7 @@ def test_parse_real_production_challenge():
     assert req["scheme"] == "exact"
     assert req["network"] == "eip155:8453"
     assert req["asset"] == USDC_ADDRESS
-    assert req["amount"] == "50000"  # $0.05 in USDC micro-units
+    assert req["amount"] == "30000"  # $0.03 in USDC micro-units
     assert req["payTo"] == PAY_TO
     assert req["extra"] == {"name": "USD Coin", "version": "2"}
 
@@ -97,7 +97,7 @@ def test_no_signer_returns_structured_error_and_never_retries():
     client = mock_client(recorder, account=None)
     result = run_check(TARGET, client=client)
     assert result["error"] == "payment_required"
-    assert result["accepts"][0]["amount"] == "50000"
+    assert result["accepts"][0]["amount"] == "30000"
     assert result["accepts"][0]["payTo"] == PAY_TO
     assert len(recorder.requests) == 1  # no paid retry was attempted
 
@@ -143,12 +143,12 @@ def test_paid_flow_signs_eip3009_and_retries():
     payload = json.loads(base64.b64decode(header))
 
     assert payload["x402Version"] == 2
-    assert payload["accepted"]["amount"] == "50000"
+    assert payload["accepted"]["amount"] == "30000"
     assert payload["accepted"]["asset"] == USDC_ADDRESS
     auth = payload["payload"]["authorization"]
     assert auth["from"] == account.address
     assert auth["to"] == PAY_TO
-    assert auth["value"] == "50000"
+    assert auth["value"] == "30000"
     assert auth["validAfter"] == "0"
     assert int(auth["validBefore"]) > int(auth["validAfter"])
 
@@ -176,7 +176,7 @@ def test_paid_flow_signs_eip3009_and_retries():
 
 def test_spend_guard_refuses_to_sign_above_cap():
     expensive = json.loads(json.dumps(CHALLENGE))
-    expensive["accepts"][0]["amount"] = "100000"  # $0.10 > $0.05 guard
+    expensive["accepts"][0]["amount"] = "100000"  # $0.10 > $0.03 guard
     recorder = Recorder([challenge_response(expensive)])
     client = mock_client(recorder, account=Account.create())
     with pytest.raises(PaymentRequiredError) as excinfo:
@@ -231,6 +231,6 @@ def test_build_authorization_window():
     auth = build_authorization("0x" + "11" * 20, req, now=1_000_000)
     assert auth["validAfter"] == "0"
     assert auth["validBefore"] == str(1_000_000 + 300)  # maxTimeoutSeconds
-    assert auth["value"] == "50000"
+    assert auth["value"] == "30000"
     assert auth["to"] == PAY_TO
     assert auth["nonce"].startswith("0x") and len(auth["nonce"]) == 66

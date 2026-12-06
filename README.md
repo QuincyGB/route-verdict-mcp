@@ -15,7 +15,7 @@ endpoints: send any paid resource URL, get back a verdict (**TRUSTED /
 CAUTION / AVOID**), a 0–100 trust score, an itemized deduction list, a
 live 402 probe of the target, its published terms, discovery-schema
 quality, catalog presence in the CDP Bazaar and PayAI indexes, and a
-diff against the last check of the same URL. It costs **$0.05 USDC per
+diff against the last check of the same URL. It costs **$0.03 USDC per
 check on Base**, paid via the [x402 protocol](https://x402.org) — no
 accounts, no API keys; the payment is the authentication. The target
 endpoint is probed, never paid.
@@ -55,7 +55,7 @@ package, and the package author never sees your key.
 | `AGENT_PRIVATE_KEY` | for paid calls | EVM private key (`0x...`) of a wallet holding USDC on Base. Used locally to sign the x402 EIP-3009 authorization. |
 | `AGENT_KEY_FILE` | alternative | Path to a file containing that key. |
 | `ROUTE_VERDICT_URL` | no | Service base URL override (default: production). |
-| `ROUTE_VERDICT_MAX_AMOUNT_UNITS` | no | Spend guard per call in USDC micro-units (default `50000` = $0.05, the known price). The client refuses to sign anything priced above it. |
+| `ROUTE_VERDICT_MAX_AMOUNT_UNITS` | no | Spend guard per call in USDC micro-units (default `30000` = $0.03, the known price). The client refuses to sign anything priced above it. |
 
 **Without a signer configured the tool never pays.** On a 402 it
 returns the parsed challenge as a structured error — `error:
@@ -136,6 +136,6 @@ recovers to the signer address.
   only to sign payment authorizations locally. It is never transmitted —
   the x402 payload contains a signature, not a key.
 - The spend guard caps any single call at the configured amount
-  (default: exactly the $0.05 price).
+  (default: exactly the $0.03 price).
 - Run this with a dedicated agent wallet holding only working funds,
   the same way you would fund any agent.

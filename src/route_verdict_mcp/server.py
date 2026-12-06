@@ -8,7 +8,7 @@ Run it with an MCP host (Claude Desktop, Cursor, any MCP client):
 Configuration is entirely from the environment of whoever runs it:
 
     AGENT_PRIVATE_KEY   EVM private key (0x...) of YOUR wallet holding
-                        USDC on Base — used to pay the $0.05/call x402
+                        USDC on Base — used to pay the $0.03/call x402
                         charge automatically. Never shared with the tool
                         author; the key stays on your machine.
     AGENT_KEY_FILE      Alternative: path to a file containing the key.
@@ -16,7 +16,7 @@ Configuration is entirely from the environment of whoever runs it:
                         (default: production).
     ROUTE_VERDICT_MAX_AMOUNT_UNITS
                         Spend guard per call, in USDC micro-units
-                        (default 50000 = $0.05, the known price).
+                        (default 30000 = $0.03, the known price).
 
 With no signer configured the tool never pays: it returns the parsed
 402 challenge as a structured error so the calling agent can see the
@@ -78,7 +78,7 @@ def run_check(
 # idempotent: RouteVerdict records each check to power the "diff
 # against the last check" output, so a repeat call creates a new
 # server-side record and can return a different result (each call also
-# settles its own $0.05 x402 charge). openWorld: the tool probes an
+# settles its own $0.03 x402 charge). openWorld: the tool probes an
 # arbitrary caller-supplied external URL and external catalogs.
 @mcp.tool(
     annotations=ToolAnnotations(
@@ -91,7 +91,7 @@ def run_check(
 def route_check(resource_url: str) -> dict[str, Any]:
     """Audit an x402 endpoint's trust and liveness before paying or relying on it.
 
-    Calls RouteVerdict (POST /v1/check, $0.05 USDC on Base via x402).
+    Calls RouteVerdict (POST /v1/check, $0.03 USDC on Base via x402).
     Returns a verdict (TRUSTED / CAUTION / AVOID) with a 0-100 trust
     score, an itemized deduction list, a live 402 probe of the target
     (the target is never paid), its published terms, discovery-schema
