@@ -38,7 +38,7 @@ import httpx
 from eth_account import Account
 from eth_account.signers.local import LocalAccount
 
-DEFAULT_BASE_URL = "https://route-verdict-production.up.railway.app"
+DEFAULT_BASE_URL = "https://route-verdict.verdictrow.com"
 CHECK_PATH = "/v1/check"
 BASE_NETWORK = "eip155:8453"
 # Spend guard: RouteVerdict costs 30000 units ($0.03, price refreshed

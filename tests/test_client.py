@@ -35,8 +35,8 @@ FIXTURES = Path(__file__).parent / "fixtures"
 CHALLENGE = json.loads((FIXTURES / "payment_required.json").read_text())
 CHECK = json.loads((FIXTURES / "check_example.json").read_text())
 USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
-PAY_TO = "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F"
-TARGET = "https://token-verdict-production.up.railway.app/v1/verdict"
+PAY_TO = "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+TARGET = "https://token-verdict.verdictrow.com/v1/verdict"
 
 
 def challenge_response(challenge: dict | None = None) -> httpx.Response:

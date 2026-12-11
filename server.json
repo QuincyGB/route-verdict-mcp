@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "MCP server for RouteVerdict — x402 endpoint trust checks ($0.05 USDC on Base)",
+  "description": "MCP server for RouteVerdict — x402 endpoint trust checks ($0.03 USDC on Base)",
   "name": "io.github.QuincyGB/route-verdict-mcp",
   "packages": [
     {
@@ -27,8 +27,8 @@
           "name": "ROUTE_VERDICT_URL"
         },
         {
-          "default": "50000",
-          "description": "Spend guard per call in USDC micro-units (default 50000 = $0.05, the known price). The client refuses to sign anything priced above it.",
+          "default": "30000",
+          "description": "Spend guard per call in USDC micro-units (default 30000 = $0.03, the known price). The client refuses to sign anything priced above it.",
           "format": "number",
           "isRequired": false,
           "isSecret": false,
@@ -40,7 +40,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ],
   "repository": {
@@ -48,5 +48,5 @@
     "url": "https://github.com/QuincyGB/route-verdict-mcp"
   },
   "title": "RouteVerdict",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

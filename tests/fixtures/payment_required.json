@@ -2,7 +2,7 @@
   "x402Version": 2,
   "error": "Payment required",
   "resource": {
-    "url": "http://route-verdict-production.up.railway.app/v1/check",
+    "url": "http://route-verdict.verdictrow.com/v1/check",
     "description": "Send any x402 resource URL, get a trust verdict on the endpoint itself. Returns TRUSTED / CAUTION / AVOID with a 0-100 score from an observation-only live probe (never pays the target): payment terms, Bazaar discovery-schema quality, CDP Bazaar and PayAI catalog presence, plus a diff against the previous check. Use this when an agent is about to pay an unfamiliar x402 endpoint and needs to know it is alive, honestly described, and unchanged first.",
     "mimeType": "application/json",
     "serviceName": "route-verdict",
@@ -21,7 +21,7 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "amount": "30000",
-      "payTo": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+      "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
       "maxTimeoutSeconds": 300,
       "extra": {
         "name": "USD Coin",
@@ -37,13 +37,13 @@
           "method": "POST",
           "bodyType": "json",
           "body": {
-            "resource_url": "https://token-verdict-production.up.railway.app/v1/verdict"
+            "resource_url": "https://token-verdict.verdictrow.com/v1/verdict"
           }
         },
         "output": {
           "type": "json",
           "example": {
-            "resource_url": "https://token-verdict-production.up.railway.app/v1/verdict",
+            "resource_url": "https://token-verdict.verdictrow.com/v1/verdict",
             "checked_at": "2026-10-21T20:00:00+00:00",
             "verdict": "TRUSTED",
             "score": 85.0,
@@ -73,7 +73,7 @@
               "amount_units": "20000",
               "network": "eip155:8453",
               "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-              "pay_to": "0x097f9685D1e0752bF8B02d61E5Ce9be7eA0FBA7F",
+              "pay_to": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
               "scheme": "exact",
               "x402_version": 2
             },

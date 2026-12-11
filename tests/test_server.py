@@ -56,7 +56,7 @@ def test_tool_call_via_run_check_happy_path():
             return CHECK
 
     result = run_check(
-        "https://token-verdict-production.up.railway.app/v1/verdict",
+        "https://token-verdict.verdictrow.com/v1/verdict",
         client=FakeClient(),
     )
     assert result["verdict"] in ("TRUSTED", "CAUTION", "AVOID")
